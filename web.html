@@ -41,72 +41,108 @@
     }
 
     body {
-      background: #E2E8F0;
+      background: var(--bg-app);
       color: var(--text-main);
       font-size: var(--base-font);
       line-height: 1.5;
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
     }
 
-    /* Marco tipo Smartphone en escritorio, 100% en móvil */
+    /* Contenedor global adaptativo */
     .app-shell {
       width: 100%;
-      max-width: 430px;
-      background: var(--bg-app);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       position: relative;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
     }
 
-    /* Cabecera institucional ULL */
+    /* Cabecera institucional ULL (100% ancho en escritorio y móvil) */
     .app-header {
       background: linear-gradient(135deg, var(--ull-dark), var(--ull-primary));
       color: #FFFFFF;
-      padding: 16px 18px 18px;
+      padding: 16px 18px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(59, 28, 97, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
     }
 
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
+      flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
     .brand span {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       opacity: 0.88;
       display: block;
+    }
+
+    /* Navegación superior en escritorio (oculta en móvil) */
+    .desktop-nav {
+      display: none;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .desktop-nav-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .desktop-nav-item:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .desktop-nav-item.active {
+      background: #FFFFFF;
+      color: var(--ull-dark);
+      border-color: #FFFFFF;
     }
 
     .btn-a11y {
@@ -114,16 +150,17 @@
       color: var(--ull-dark);
       border: none;
       border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
+      padding: 8px 14px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 40px;
+      min-height: 42px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
       transition: transform 0.15s ease;
+      flex-shrink: 0;
     }
 
     .btn-a11y:active {
@@ -141,17 +178,20 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.76rem;
+      padding: 8px 12px;
+      font-size: 0.78rem;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* Contenido principal */
+    /* Contenido principal adaptativo */
     .main-content {
       flex: 1;
-      padding: 16px 16px 96px;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 96px;
     }
 
     .screen {
@@ -173,14 +213,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1.5px solid #E2E8F0;
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
     }
 
     .stat-card.highlight {
@@ -189,14 +229,14 @@
     }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .stat-value {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--ull-dark);
     }
@@ -206,27 +246,37 @@
     }
 
     .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
-    /* Lista de suscripciones */
+    /* Grid de suscripciones (1 col en móvil, multi-columna en escritorio) */
+    .subs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
     .sub-card {
       background: var(--surface);
       border: 1.5px solid #E2E8F0;
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .sub-card:hover {
       border-color: var(--ull-primary);
+      box-shadow: 0 6px 20px rgba(92, 45, 145, 0.08);
     }
 
     .sub-top {
@@ -244,42 +294,43 @@
     }
 
     .sub-logo {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: var(--ull-light);
       color: var(--ull-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
     .sub-name {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--text-main);
     }
 
     .sub-meta {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
     .sub-price {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .sub-price strong {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
     .sub-price span {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -338,20 +389,42 @@
       border: 1.5px solid var(--ull-border);
     }
 
+    .btn-secondary:hover { background: #E9D5FF; }
+
     .btn-outline {
       background: #FFFFFF;
       color: var(--text-main);
       border: 1.5px solid #CBD5E1;
     }
 
+    .btn-outline:hover { background: #F8FAFC; }
+
     .btn-success {
       background: var(--success);
       color: #FFFFFF;
     }
 
-    /* Formularios */
+    /* Contenedores centrados para vistas de formulario / lectura en ordenador */
+    .focused-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 0;
     }
 
     .form-label {
@@ -381,23 +454,28 @@
     .catalog-chips {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .chip-btn {
       background: #FFFFFF;
       border: 1.5px solid #CBD5E1;
       border-radius: 12px;
-      padding: 10px;
+      padding: 10px 12px;
       min-height: 48px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
       text-align: left;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--ull-primary);
     }
 
     .chip-btn.selected {
@@ -411,43 +489,43 @@
       background: #FFFBEB;
       border: 1.5px solid #F59E0B;
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
+      padding: 14px 16px;
+      font-size: 0.86rem;
       color: #78350F;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .box-futurx {
       background: var(--futurx-bg);
       border: 1.5px dashed var(--futurx);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
+      padding: 14px 16px;
+      font-size: 0.86rem;
       color: #1E3A8A;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .futurx-tag {
       display: inline-block;
       background: var(--futurx);
       color: #FFFFFF;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       text-transform: uppercase;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .error-banner {
       background: var(--danger-bg);
       border: 1.5px solid var(--danger);
       color: #7F1D1D;
-      padding: 12px;
+      padding: 12px 14px;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: none;
     }
 
@@ -456,8 +534,8 @@
       background: #FFFFFF;
       border: 1.5px solid #E2E8F0;
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .step-header {
@@ -466,7 +544,7 @@
       gap: 10px;
       font-weight: 800;
       color: var(--ull-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .step-num {
@@ -483,12 +561,12 @@
     }
 
     .dark-pattern-alert {
-      margin-top: 8px;
+      margin-top: 10px;
       background: var(--danger-bg);
       border-left: 4px solid var(--danger);
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: #7F1D1D;
     }
 
@@ -496,19 +574,25 @@
       background: #F1F5F9;
       border: 1.5px solid #CBD5E1;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.84rem;
+      padding: 14px;
+      font-size: 0.86rem;
       white-space: pre-line;
-      margin: 10px 0;
+      margin: 12px 0;
       color: #1E293B;
     }
 
-    /* Barra de navegación inferior */
+    .status-actions-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Barra de navegación inferior (solo móvil) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
+      left: 0;
       width: 100%;
-      max-width: 430px;
       background: #FFFFFF;
       border-top: 1.5px solid #E2E8F0;
       display: grid;
@@ -543,14 +627,14 @@
     /* Toast feedback */
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
       background: #0F172A;
       color: #FFFFFF;
-      padding: 12px 18px;
+      padding: 12px 20px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       box-shadow: 0 10px 25px rgba(0,0,0,0.25);
       z-index: 50;
@@ -558,32 +642,121 @@
       max-width: 90%;
       text-align: center;
     }
+
+    /* =========================================================
+       ADAPTACIÓN COMPLETA A ORDENADOR / ESCRITORIO (>= 768px)
+       ========================================================= */
+    @media (min-width: 768px) {
+      .app-header {
+        padding: 18px 28px;
+      }
+
+      .brand h1 {
+        font-size: 1.3rem;
+      }
+
+      /* Mostrar menú horizontal en cabecera y ocultar barra inferior móvil */
+      .desktop-nav {
+        display: flex;
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      .main-content {
+        padding: 32px 28px 64px;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .stat-card {
+        padding: 20px 24px;
+      }
+
+      .stat-value {
+        font-size: 1.85rem;
+      }
+
+      /* Cuadrícula multi-columna para tarjetas de suscripción */
+      .subs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .catalog-chips {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .status-actions-row {
+        flex-direction: row;
+      }
+
+      .toast {
+        bottom: 28px;
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .subs-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
   </style>
 </head>
 <body>
 
 <div class="app-shell">
-  <!-- CABECERA -->
+  <!-- CABECERA RESPONSIVE -->
   <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🛡️</div>
-        <div>
-          <h1>Copiloto Visual</h1>
-          <span>Privacidad local · ULL UX MVP</span>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🛡️</div>
+          <div>
+            <h1>Copiloto Visual de Suscripciones</h1>
+            <span>Privacidad local · Proyecto UX ULL (MVP)</span>
+          </div>
         </div>
+
+        <!-- NAVEGACIÓN DE ESCRITORIO -->
+        <nav class="desktop-nav" aria-label="Navegación principal escritorio">
+          <button class="desktop-nav-item active" id="dnav-home" onclick="switchScreen('home')">
+            <span>📊</span> <span>Mis Gastos</span>
+          </button>
+          <button class="desktop-nav-item" id="dnav-add" onclick="switchScreen('add')">
+            <span>➕</span> <span>Añadir Suscripción</span>
+          </button>
+          <button class="desktop-nav-item" id="dnav-about" onclick="switchScreen('about')">
+            <span>🛡️</span> <span>MVP y Ética ADC</span>
+          </button>
+        </nav>
+
+        <button class="btn-a11y" id="toggleA11y" onclick="toggleEasyReading()" aria-pressed="false">
+          <span>Aa+</span> <span id="a11yLabel">Lectura Fácil</span>
+        </button>
       </div>
-      <button class="btn-a11y" id="toggleA11y" onclick="toggleEasyReading()" aria-pressed="false">
-        <span>Aa+</span> <span id="a11yLabel">Lectura Fácil</span>
-      </button>
-    </div>
-    <div class="privacy-pill" role="status">
-      <span>🔒</span>
-      <span><strong>100% Local:</strong> Tus datos nunca salen de este móvil ni pedimos claves bancarias.</span>
+
+      <div class="privacy-pill" role="status">
+        <span>🔒</span>
+        <span><strong>Privacidad 100% Local:</strong> Tus datos nunca salen de este dispositivo ni solicitamos claves o cuentas bancarias.</span>
+      </div>
     </div>
   </header>
 
-  <!-- CONTENIDO -->
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="main-content">
 
     <!-- PANTALLA 1: PANEL PRINCIPAL (HOME) -->
@@ -594,153 +767,168 @@
           <div class="stat-value" id="totalMonthly">0,00 €</div>
         </div>
         <div class="stat-card savings">
-          <div class="stat-label">Ahorro tras bajas</div>
+          <div class="stat-label">Ahorro mensual tras bajas</div>
           <div class="stat-value" id="totalSaved">0,00 €</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Suscripciones vigiladas</div>
+          <div class="stat-value" id="totalCount" style="color:var(--text-main);">0</div>
         </div>
       </div>
 
       <div class="section-title">
-        <span>Tus suscripciones (orden de cobro)</span>
-        <button onclick="resetDemo()" style="background:none;border:none;color:var(--ull-primary);font-size:0.78rem;font-weight:700;cursor:pointer;text-decoration:underline;">
-          Reiniciar demo
+        <span>Tus suscripciones (ordenadas por próximo cobro)</span>
+        <button onclick="resetDemo()" style="background:none;border:none;color:var(--ull-primary);font-size:0.84rem;font-weight:700;cursor:pointer;text-decoration:underline;">
+          Reiniciar datos demo
         </button>
       </div>
 
-      <div id="subscriptionsList"></div>
+      <div id="subscriptionsList" class="subs-grid"></div>
     </section>
 
     <!-- PANTALLA 2: AÑADIR SUSCRIPCIÓN (CATÁLOGO LOCAL) -->
     <section id="screen-add" class="screen">
-      <div class="section-title">
-        <span>Añadir suscripción sin dar datos bancarios</span>
+      <div class="focused-container">
+        <div class="section-title">
+          <span>Añadir suscripción sin vincular datos bancarios</span>
+        </div>
+
+        <div class="box-adc">
+          <strong>🛡️ Compromiso Ético (ADC):</strong> No conectamos con tu banco. Elige un servicio frecuente o introdúcelo manualmente; la información se almacena únicamente en tu dispositivo.
+        </div>
+
+        <div id="formError" class="error-banner" role="alert"></div>
+
+        <div class="form-card">
+          <div class="form-label">1. Selección rápida desde catálogo (opcional):</div>
+          <div class="catalog-chips">
+            <button type="button" class="chip-btn" onclick="selectCatalog('StreamPlus TV', '12.99', '🎬', 'web', this)">🎬 StreamPlus (12,99€)</button>
+            <button type="button" class="chip-btn" onclick="selectCatalog('Gimnasio FitLife', '34.90', '🏋️', 'email', this)">🏋️ Gimnasio (34,90€)</button>
+            <button type="button" class="chip-btn" onclick="selectCatalog('Música Cloud', '10.99', '🎵', 'web', this)">🎵 Música Cloud (10,99€)</button>
+            <button type="button" class="chip-btn" onclick="selectCatalog('Seguro Hogar Básico', '18.50', '🏠', 'email', this)">🏠 Seguro Hogar (18,50€)</button>
+          </div>
+
+          <form onsubmit="saveSubscription(event)" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="subName">2. Nombre del servicio *</label>
+                <input class="form-control" type="text" id="subName" placeholder="Ej. Plataforma de series o Gimnasio" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subPrice">3. Importe (€) *</label>
+                <input class="form-control" type="number" step="0.01" id="subPrice" placeholder="Ej. 12.99" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subBilling">4. Tipo de cobro</label>
+                <select class="form-control" id="subBilling">
+                  <option value="Pago Mensual">Pago Mensual</option>
+                  <option value="Prueba gratuita (aviso 48h)">Prueba gratuita (aviso 48h antes)</option>
+                  <option value="Pago Anual">Pago Anual</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subDate">5. Próximo cobro o fin de prueba</label>
+                <select class="form-control" id="subDate">
+                  <option value="Mañana (¡Alerta 48h!)">Mañana (¡Alerta preventiva activa!)</option>
+                  <option value="Día 5 de cada mes">Día 5 de cada mes</option>
+                  <option value="Principios de mes (fecha aprox.)">Principios de mes (fecha aproximada)</option>
+                  <option value="Día 20 de cada mes">Día 20 de cada mes</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="subMethod">6. ¿Cómo se tramita su baja?</label>
+                <select class="form-control" id="subMethod">
+                  <option value="web">Por página web (Guía visual paso a paso)</option>
+                  <option value="email">Por correo electrónico (Plantilla legal copiable)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width" style="margin-top: 6px;">
+                <button type="submit" class="btn btn-primary">💾 Guardar y activar recordatorio</button>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
-
-      <div class="box-adc">
-        <strong>🛡️ Compromiso Ético (ADC):</strong> No conectamos con tu banco. Elige un servicio rápido o escríbelo manualmente; todo se guarda solo en tu dispositivo.
-      </div>
-
-      <div id="formError" class="error-banner" role="alert"></div>
-
-      <div class="form-label">1. Elige un servicio frecuente (opcional):</div>
-      <div class="catalog-chips">
-        <button type="button" class="chip-btn" onclick="selectCatalog('StreamPlus TV', '12.99', '🎬', 'web', this)">🎬 StreamPlus (12,99€)</button>
-        <button type="button" class="chip-btn" onclick="selectCatalog('Gimnasio FitLife', '34.90', '🏋️', 'email', this)">🏋️ Gimnasio (34,90€)</button>
-        <button type="button" class="chip-btn" onclick="selectCatalog('Música Cloud', '10.99', '🎵', 'web', this)">🎵 Música Cloud (10,99€)</button>
-        <button type="button" class="chip-btn" onclick="selectCatalog('Seguro Hogar Básico', '18.50', '🏠', 'email', this)">🏠 Seguro Hogar (18,50€)</button>
-      </div>
-
-      <form onsubmit="saveSubscription(event)" novalidate>
-        <div class="form-group">
-          <label class="form-label" for="subName">2. Nombre del servicio *</label>
-          <input class="form-control" type="text" id="subName" placeholder="Ej. Plataforma de series o Gimnasio" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="subPrice">3. Importe (€) *</label>
-          <input class="form-control" type="number" step="0.01" id="subPrice" placeholder="Ej. 12.99" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="subBilling">4. Tipo de cobro</label>
-          <select class="form-control" id="subBilling">
-            <option value="Pago Mensual">Pago Mensual</option>
-            <option value="Prueba gratuita (aviso 48h)">Prueba gratuita (aviso 48h antes)</option>
-            <option value="Pago Anual">Pago Anual</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="subDate">5. Próximo cobro o fin de prueba</label>
-          <select class="form-control" id="subDate">
-            <option value="Mañana (¡Alerta 48h!)">Mañana (¡Alerta preventiva activa!)</option>
-            <option value="Día 5 de cada mes">Día 5 de cada mes</option>
-            <option value="Principios de mes (fecha aprox.)">Principios de mes (fecha aproximada)</option>
-            <option value="Día 20 de cada mes">Día 20 de cada mes</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="subMethod">6. ¿Cómo se tramita su baja?</label>
-          <select class="form-control" id="subMethod">
-            <option value="web">Por página web (Guía visual paso a paso)</option>
-            <option value="email">Por correo electrónico (Plantilla legal copiable)</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn btn-primary">💾 Guardar y activar recordatorio</button>
-      </form>
     </section>
 
     <!-- PANTALLA 3: GUÍA DE BAJA (DETALLE + FUTURX) -->
     <section id="screen-guide" class="screen">
-      <button class="btn btn-outline" onclick="switchScreen('home')" style="margin-bottom: 14px; width: auto; min-height: 40px; padding: 6px 14px;">
-        ← Volver al panel
-      </button>
+      <div class="focused-container">
+        <button class="btn btn-outline" onclick="switchScreen('home')" style="margin-bottom: 16px; width: auto; min-height: 42px; padding: 6px 16px;">
+          ← Volver a Mis Gastos
+        </button>
 
-      <div id="guideHeader"></div>
+        <div id="guideHeader" style="margin-bottom: 14px;"></div>
 
-      <div class="box-adc">
-        <strong>ℹ️ Transparencia (Criterio Ético ADC):</strong> Esta aplicación no cancela el servicio por ti porque no almacenamos tus contraseñas. Te guiamos paso a paso para que lo hagas con total seguridad.
-      </div>
-
-      <!-- CONTENIDO DINÁMICO SEGÚN TIPO (WEB O EMAIL) -->
-      <div id="guideBody"></div>
-
-      <!-- BLOQUE DE ACTUALIZACIÓN DE ESTADO -->
-      <div class="step-card" style="background: var(--ull-light); border-color: var(--ull-primary);">
-        <div class="step-header">
-          <span>✅ Paso final: Actualiza el estado aquí</span>
+        <div class="box-adc">
+          <strong>ℹ️ Transparencia (Criterio Ético ADC):</strong> Esta aplicación no cancela el servicio por ti porque no almacenamos tus contraseñas. Te guiamos paso a paso para que lo hagas con total seguridad.
         </div>
-        <p style="font-size: 0.85rem; margin-bottom: 12px;">
-          Una vez hayas completado la baja en su web o enviado el correo, márcalo aquí para detener alertas y calcular tu ahorro:
-        </p>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button class="btn btn-success" onclick="updateCurrentStatus('canceled')">
-            🎉 Ya completé la baja (Sumar ahorro)
-          </button>
-          <button class="btn btn-secondary" onclick="updateCurrentStatus('pending')">
-            ⏳ Marcar como "En trámite de baja"
-          </button>
+
+        <div id="guideBody"></div>
+
+        <!-- BLOQUE DE ACTUALIZACIÓN DE ESTADO -->
+        <div class="step-card" style="background: var(--ull-light); border-color: var(--ull-primary);">
+          <div class="step-header">
+            <span>✅ Paso final: Actualiza el estado aquí</span>
+          </div>
+          <p style="font-size: 0.88rem; margin-bottom: 14px;">
+            Una vez hayas completado la baja en su web o enviado el correo, márcalo aquí para detener alertas y calcular tu ahorro:
+          </p>
+          <div class="status-actions-row">
+            <button class="btn btn-success" onclick="updateCurrentStatus('canceled')">
+              🎉 Ya completé la baja (Sumar ahorro)
+            </button>
+            <button class="btn btn-secondary" onclick="updateCurrentStatus('pending')">
+              ⏳ Marcar como "En trámite de baja"
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- PANTALLA 4: TRANSPARENCIA TÉCNICA (REAL VS FUTURX) -->
     <section id="screen-about" class="screen">
-      <div class="section-title">
-        <span>Alcance del MVP y Accesibilidad</span>
-      </div>
+      <div class="focused-container">
+        <div class="section-title">
+          <span>Alcance del MVP, Tecnología Real vs. FuturX y Ética ADC</span>
+        </div>
 
-      <div class="step-card">
-        <div class="step-header"><span>🟢 Tecnología Real Implementable (MVP)</span></div>
-        <ul style="padding-left: 18px; font-size: 0.86rem; color: var(--text-muted);">
-          <li><strong>Almacenamiento Local-First:</strong> Persistencia privada en el navegador/dispositivo sin servidores externos ni APIs bancarias.</li>
-          <li><strong>Cálculo financiero y estados:</strong> Control en tiempo real de gasto mensual, pruebas gratuitas y ahorro acumulado.</li>
-          <li><strong>Plantillas legales copiables:</strong> Generación automática con fecha actual e integración con portapapeles y cliente de correo.</li>
-          <li><strong>Accesibilidad WCAG AAA:</strong> Contraste superior a 7:1, botones ≥ 48px y modo Lectura Fácil intergeneracional.</li>
-        </ul>
-      </div>
+        <div class="step-card">
+          <div class="step-header"><span>🟢 Tecnología Real Implementable (MVP actual)</span></div>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;">
+            <li><strong>Almacenamiento Local-First:</strong> Persistencia privada en el navegador/dispositivo sin servidores externos ni APIs bancarias.</li>
+            <li><strong>Cálculo financiero y estados:</strong> Control en tiempo real de gasto mensual, pruebas gratuitas y ahorro acumulado.</li>
+            <li><strong>Plantillas legales copiables:</strong> Generación automática con fecha actual e integración con portapapeles y cliente de correo.</li>
+            <li><strong>Accesibilidad WCAG AAA:</strong> Contraste superior a 7:1, botones ≥ 48px y modo Lectura Fácil intergeneracional.</li>
+          </ul>
+        </div>
 
-      <div class="box-futurx">
-        <span class="futurx-tag">Simulado en MVP · Visión FuturX</span>
-        <div style="font-weight: 800; margin-bottom: 4px;">🤖 Detección Visual de Dark Patterns con IA</div>
-        <p>En la versión FuturX a medio plazo, un asistente visual analizaría en tiempo real cambios en los botones de cancelación de terceros para mantener las capturas siempre actualizadas sin intervención manual.</p>
-      </div>
+        <div class="box-futurx">
+          <span class="futurx-tag">Simulado en MVP · Visión FuturX</span>
+          <div style="font-weight: 800; font-size: 1rem; margin-bottom: 6px;">🤖 Detección Visual de Dark Patterns con IA</div>
+          <p>En la versión FuturX a medio plazo, un asistente visual analizaría en tiempo real cambios en los botones de cancelación de terceros para mantener las capturas siempre actualizadas sin intervención manual.</p>
+        </div>
 
-      <div class="step-card">
-        <div class="step-header"><span>⚖️ Auditoría Ética (ADC Toolkit)</span></div>
-        <p style="font-size: 0.86rem; color: var(--text-muted);">
-          • Cero vinculación bancaria (evita brechas de seguridad y rechazo por desconfianza).<br/>
-          • Cero dark patterns propios.<br/>
-          • Inclusión digital para personas mayores o con baja alfabetización tecnológica.
-        </p>
+        <div class="step-card">
+          <div class="step-header"><span>⚖️ Auditoría Ética (ADC Toolkit)</span></div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            • Cero vinculación bancaria (evita brechas de seguridad y rechazo por desconfianza).<br/>
+            • Cero <em>dark patterns</em> propios.<br/>
+            • Inclusión digital para personas mayores o con baja alfabetización tecnológica.
+          </p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- NAVEGACIÓN INFERIOR -->
-  <nav class="bottom-nav" aria-label="Navegación principal">
+  <!-- NAVEGACIÓN INFERIOR (SOLO MÓVIL) -->
+  <nav class="bottom-nav" aria-label="Navegación principal móvil">
     <button class="nav-item active" id="nav-home" onclick="switchScreen('home')">
       <span class="nav-icon">📊</span>
       <span>Mis Gastos</span>
@@ -759,7 +947,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-  // Datos iniciales representativos de los Perfiles A y B
   const DEFAULT_SUBS = [
     {
       id: 1,
@@ -823,9 +1010,13 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(`screen-${screenName}`).classList.add('active');
 
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    // Actualizar navegación móvil y escritorio simultáneamente
+    document.querySelectorAll('.nav-item, .desktop-nav-item').forEach(n => n.classList.remove('active'));
     if (document.getElementById(`nav-${screenName}`)) {
       document.getElementById(`nav-${screenName}`).classList.add('active');
+    }
+    if (document.getElementById(`dnav-${screenName}`)) {
+      document.getElementById(`dnav-${screenName}`).classList.add('active');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -836,12 +1027,14 @@
 
     let monthlyTotal = 0;
     let savedTotal = 0;
+    let activeCount = 0;
 
     subscriptions.forEach(sub => {
       if (sub.status === 'canceled') {
         savedTotal += sub.price;
       } else {
         monthlyTotal += sub.price;
+        activeCount++;
       }
 
       let badgeHtml = '';
@@ -885,6 +1078,7 @@
 
     document.getElementById('totalMonthly').textContent = monthlyTotal.toFixed(2).replace('.', ',') + ' €';
     document.getElementById('totalSaved').textContent = savedTotal.toFixed(2).replace('.', ',') + ' €';
+    document.getElementById('totalCount').textContent = activeCount;
   }
 
   function snoozeAlert(id) {
@@ -909,7 +1103,6 @@
     const method = document.getElementById('subMethod').value;
     const errorBox = document.getElementById('formError');
 
-    // Prevención y manejo claro de errores (sin borrar datos)
     if (!name || isNaN(price) || price <= 0) {
       errorBox.textContent = '⚠️ Por favor, escribe el nombre del servicio y un importe mayor que 0 € para poder guardarlo.';
       errorBox.style.display = 'block';
@@ -937,7 +1130,7 @@
     document.getElementById('subPrice').value = '';
     document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
     switchScreen('home');
-    showToast('✅ Suscripción guardada en tu móvil');
+    showToast('✅ Suscripción guardada en tu dispositivo');
   }
 
   function openGuide(id) {
@@ -968,12 +1161,12 @@
 
         <div class="step-card">
           <div class="step-header"><span class="step-num">1</span><span>Ten a mano tu correo y contraseña</span></div>
-          <p style="font-size:0.86rem;color:var(--text-muted);">Al abrir su página oficial te pedirán iniciar sesión para confirmar que eres el titular.</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Al abrir su página oficial te pedirán iniciar sesión para confirmar que eres el titular.</p>
         </div>
 
         <div class="step-card">
           <div class="step-header"><span class="step-num">2</span><span>Entra en Perfil → Suscripción → Gestionar</span></div>
-          <p style="font-size:0.86rem;color:var(--text-muted);">Desplázate hasta el final de la página en letra pequeña.</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Desplázate hasta el final de la página en letra pequeña.</p>
           <div class="dark-pattern-alert">
             <strong>🚫 Evita el botón morado gigante "Pausar 1 mes o cambiar plan":</strong> Eso mantiene el cobro activo. Pulsa el enlace gris inferior que dice <em>"Cancelar suscripción definitivamente"</em>.
           </div>
@@ -993,7 +1186,7 @@
       guideBody.innerHTML = `
         <div class="step-card">
           <div class="step-header"><span class="step-num">1</span><span>Plantilla legal en lectura fácil</span></div>
-          <p style="font-size:0.85rem;color:var(--text-muted);">No necesitas redactar nada. Pulsa el botón para copiar este texto con la fecha de hoy (${today}):</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);">No necesitas redactar nada. Pulsa el botón para copiar este texto con la fecha de hoy (${today}):</p>
           <div class="legal-template" id="legalText">${templateText}</div>
           <button class="btn btn-primary" onclick="copyLegalText()">
             📋 Copiar texto al portapapeles
@@ -1002,7 +1195,7 @@
 
         <div class="step-card">
           <div class="step-header"><span class="step-num">2</span><span>Envíalo por correo electrónico</span></div>
-          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:10px;">
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">
             Recuerda avisar con al menos <strong>15 días de antelación</strong> antes del siguiente recibo y guardar el correo enviado como justificante.
           </p>
           <a href="mailto:bajas@servicio.es?subject=Solicitud%20de%20baja%20${encodeURIComponent(sub.name)}" class="btn btn-secondary" style="text-decoration:none;">
@@ -1043,7 +1236,6 @@
     showToast('🔄 Datos iniciales de prueba restaurados');
   }
 
-  // Inicializar app
   renderHome();
 </script>
 </body>
