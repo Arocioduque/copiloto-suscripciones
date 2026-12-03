@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Copiloto de Suscripciones · ULL UX MVP</title>
+  <title>Copiloto Visual de Suscripciones · MVP ULL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,195 +12,185 @@
       --ull-primary: #5C2D91;
       --ull-dark: #3B1C61;
       --ull-light: #F3E8FF;
-      --ull-border: #D8B4FE;
-      --bg-app: #F8FAFC;
-      --surface: #FFFFFF;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
       --text-main: #0F172A;
       --text-muted: #475569;
-      --success: #15803D;
-      --success-bg: #DCFCE7;
-      --warning: #B45309;
-      --warning-bg: #FEF3C7;
-      --danger: #B91C1C;
-      --danger-bg: #FEE2E2;
-      --futurx: #1D4ED8;
-      --futurx-bg: #DBEAFE;
-      --base-font: 16px;
-      --radius: 16px;
+      --border: #E2E8F0;
+
+      /* Estados semánticos */
+      --green-bg: #DCFCE7;
+      --green-text: #15803D;
+      --amber-bg: #FEF3C7;
+      --amber-text: #B45309;
+      --blue-bg: #E0F2FE;
+      --blue-text: #0369A1;
+      --red-bg: #FEE2E2;
+      --red-text: #B91C1C;
+
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
 
-    body.easy-reading {
-      --base-font: 19px;
+    /* ESCALADO REAL DE FUENTE BASE (16px estándar -> 20px en Lectura Fácil) */
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    html.easy-read {
+      font-size: 20px; /* +25% global real en todos los elementos con rem */
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
-      background: var(--bg-app);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
       color: var(--text-main);
-      font-size: var(--base-font);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
+      padding-bottom: 5.5rem; /* Espacio para barra inferior móvil */
+      overflow-x: hidden;
     }
 
-    /* Contenedor global adaptativo */
-    .app-shell {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* Cabecera institucional ULL (100% ancho en escritorio y móvil) */
-    .app-header {
+    /* CABECERA RESPONSIVA */
+    header {
       background: linear-gradient(135deg, var(--ull-dark), var(--ull-primary));
       color: #FFFFFF;
-      padding: 16px 18px;
+      padding: 1rem 1.25rem;
       position: sticky;
       top: 0;
-      z-index: 30;
-      box-shadow: 0 4px 16px rgba(59, 28, 97, 0.15);
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(59, 28, 97, 0.25);
     }
 
     .header-inner {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      width: 100%;
-    }
-
-    .header-top {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
 
     .brand {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
     }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #E9D5FF;
     }
 
     .brand h1 {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
+      line-height: 1.25;
+      word-wrap: break-word;
     }
 
-    .brand span {
-      font-size: 0.75rem;
-      opacity: 0.88;
-      display: block;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
-    /* Navegación superior en escritorio (oculta en móvil) */
+    /* NAVEGACIÓN ESCRITORIO (Oculta en móvil) */
     .desktop-nav {
       display: none;
-      gap: 8px;
-      align-items: center;
+      gap: 0.5rem;
     }
 
-    .desktop-nav-item {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .desktop-nav button {
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.9rem;
+      min-height: 48px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .desktop-nav button.active {
+      background: #FFFFFF;
+      color: var(--ull-dark);
       font-weight: 700;
+    }
+
+    /* BOTÓN ACCESIBILIDAD LECTURA FÁCIL */
+    .btn-a11y {
+      background-color: #FFFFFF;
+      color: var(--ull-dark);
+      border: 2px solid #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.9rem;
+      min-height: 48px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    .desktop-nav-item:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .desktop-nav-item.active {
-      background: #FFFFFF;
-      color: var(--ull-dark);
-      border-color: #FFFFFF;
-    }
-
-    .btn-a11y {
-      background: #FFFFFF;
-      color: var(--ull-dark);
-      border: none;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 0.4rem;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-      transition: transform 0.15s ease;
-      flex-shrink: 0;
+      transition: all 0.2s ease;
     }
 
-    .btn-a11y:active {
-      transform: scale(0.96);
+    .btn-a11y[aria-pressed="true"] {
+      background-color: #FEF3C7;
+      color: #78350F;
+      border-color: #F59E0B;
     }
 
-    body.easy-reading .btn-a11y {
-      background: #FDE047;
-      color: #0F172A;
-    }
-
-    /* Banner ético ADC */
-    .privacy-pill {
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Contenido principal adaptativo */
-    .main-content {
-      flex: 1;
-      width: 100%;
-      max-width: 1140px;
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 96px;
+      padding: 1.25rem;
     }
 
+    /* BANNER ÉTICO LOCAL-FIRST */
+    .privacy-pill {
+      background-color: var(--ull-light);
+      border: 1px solid #D8B4FE;
+      color: var(--ull-dark);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    /* VISTAS / PANTALLAS */
     .screen {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
     .screen.active {
       display: block;
+      animation: fadeIn 0.2s ease;
     }
 
     @keyframes fadeIn {
@@ -208,508 +198,365 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Tarjetas resumen */
-    .summary-grid {
+    /* TARJETAS DE MÉTRICAS SUPERIORES */
+    .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
     }
 
     .stat-card {
-      background: var(--surface);
-      border: 1.5px solid #E2E8F0;
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .stat-card.highlight {
-      background: var(--ull-light);
-      border-color: var(--ull-border);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .stat-label {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
     }
 
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      color: var(--ull-dark);
+      color: var(--text-main);
+      line-height: 1.2;
     }
 
-    .stat-card.savings .stat-value {
-      color: var(--success);
+    .stat-value.green {
+      color: var(--green-text);
     }
 
     .section-title {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
+      margin-bottom: 0.85rem;
       color: var(--text-main);
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
     }
 
-    /* Grid de suscripciones (1 col en móvil, multi-columna en escritorio) */
+    /* LISTA DE SUSCRIPCIONES */
     .subs-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 1rem;
     }
 
     .sub-card {
-      background: var(--surface);
-      border: 1.5px solid #E2E8F0;
-      border-radius: var(--radius);
-      padding: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      gap: 0.9rem;
     }
 
-    .sub-card:hover {
-      border-color: var(--ull-primary);
-      box-shadow: 0 6px 20px rgba(92, 45, 145, 0.08);
+    .sub-card.trial-highlight {
+      border: 2px solid #F59E0B;
+      background: #FFFBEB;
     }
 
     .sub-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    .sub-info {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .sub-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--ull-light);
-      color: var(--ull-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-    }
-
-    .sub-name {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--text-main);
+    .sub-info h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
     }
 
     .sub-meta {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
     .sub-price {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .sub-price strong {
-      display: block;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--ull-dark);
+      white-space: nowrap;
     }
 
-    .sub-price span {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
+    /* ETIQUETAS DE ESTADO (BADGES) */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       font-weight: 700;
+      width: fit-content;
     }
 
-    .badge-trial { background: var(--warning-bg); color: var(--warning); }
-    .badge-active { background: var(--ull-light); color: var(--ull-dark); }
-    .badge-pending { background: #E0F2FE; color: #0369A1; }
-    .badge-canceled { background: var(--success-bg); color: var(--success); }
+    .badge-trial { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-active { background: var(--blue-bg); color: var(--blue-text); }
+    .badge-pending { background: #F3E8FF; color: var(--ull-dark); }
+    .badge-canceled { background: var(--green-bg); color: var(--green-text); }
 
-    .sub-actions {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #F1F5F9;
+    /* BOTONES ACCESIBLES (MIN 48PX) */
+    .btn-row {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
     }
 
-    /* Botones accesibles (min 48px) */
     .btn {
       min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 700;
-      border: none;
       cursor: pointer;
+      border: 1.5px solid transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      transition: background 0.15s, transform 0.1s;
+      gap: 0.45rem;
+      text-align: center;
+      line-height: 1.3;
+      flex: 1 1 auto;
     }
-
-    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--ull-primary);
       color: #FFFFFF;
     }
 
-    .btn-primary:hover { background: var(--ull-dark); }
+    .btn-primary:hover {
+      background: var(--ull-dark);
+    }
 
     .btn-secondary {
-      background: var(--ull-light);
-      color: var(--ull-dark);
-      border: 1.5px solid var(--ull-border);
-    }
-
-    .btn-secondary:hover { background: #E9D5FF; }
-
-    .btn-outline {
       background: #FFFFFF;
       color: var(--text-main);
-      border: 1.5px solid #CBD5E1;
+      border-color: #CBD5E1;
     }
 
-    .btn-outline:hover { background: #F8FAFC; }
-
     .btn-success {
-      background: var(--success);
+      background: var(--green-text);
       color: #FFFFFF;
     }
 
-    /* Contenedores centrados para vistas de formulario / lectura en ordenador */
-    .focused-container {
-      max-width: 720px;
-      margin: 0 auto;
+    /* FORMULARIO AÑADIR */
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      max-width: 680px;
     }
 
-    .form-card {
-      background: var(--surface);
-      border: 1.5px solid #E2E8F0;
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    .form-grid {
+    .quick-chips {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 0;
-    }
-
-    .form-label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .form-control {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 14px;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      background: #FFFFFF;
-      color: var(--text-main);
-    }
-
-    .form-control:focus {
-      outline: 3px solid rgba(92, 45, 145, 0.25);
-      border-color: var(--ull-primary);
-    }
-
-    .catalog-chips {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
     }
 
     .chip-btn {
-      background: #FFFFFF;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 10px 12px;
       min-height: 48px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-align: left;
-      transition: all 0.15s;
-    }
-
-    .chip-btn:hover {
-      border-color: var(--ull-primary);
-    }
-
-    .chip-btn.selected {
+      padding: 0.6rem 0.75rem;
       background: var(--ull-light);
-      border-color: var(--ull-primary);
       color: var(--ull-dark);
+      border: 1.5px solid #D8B4FE;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
     }
 
-    /* Cajas informativas, ADC y FuturX */
-    .box-adc {
-      background: #FFFBEB;
-      border: 1.5px solid #F59E0B;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.86rem;
-      color: #78350F;
-      margin-bottom: 16px;
+    .form-group {
+      margin-bottom: 1rem;
     }
 
-    .box-futurx {
-      background: var(--futurx-bg);
-      border: 1.5px dashed var(--futurx);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.86rem;
-      color: #1E3A8A;
-      margin-bottom: 16px;
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    .alert-error {
+      display: none;
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid #FCA5A5;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* GUÍA DE BAJA */
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--ull-primary);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .dark-pattern-alert {
+      background: var(--red-bg);
+      border: 1.5px solid #F87171;
+      color: var(--red-text);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     .futurx-tag {
       display: inline-block;
-      background: var(--futurx);
-      color: #FFFFFF;
-      font-size: 0.7rem;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-size: 0.75rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 0.2rem 0.5rem;
       border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 0.35rem;
     }
 
-    .error-banner {
-      background: var(--danger-bg);
-      border: 1.5px solid var(--danger);
-      color: #7F1D1D;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: none;
-    }
-
-    /* Stepper de guía de baja */
-    .step-card {
-      background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      color: var(--ull-dark);
-      margin-bottom: 8px;
-    }
-
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--ull-primary);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    .dark-pattern-alert {
-      margin-top: 10px;
-      background: var(--danger-bg);
-      border-left: 4px solid var(--danger);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      color: #7F1D1D;
-    }
-
-    .legal-template {
+    .legal-box {
       background: #F1F5F9;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.86rem;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-size: 0.9rem;
       white-space: pre-line;
-      margin: 12px 0;
-      color: #1E293B;
+      margin: 0.85rem 0;
     }
 
-    .status-actions-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Barra de navegación inferior (solo móvil) */
+    /* BARRA INFERIOR MÓVIL */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
-      width: 100%;
+      right: 0;
       background: #FFFFFF;
-      border-top: 1.5px solid #E2E8F0;
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px;
-      z-index: 30;
+      z-index: 40;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
     }
 
-    .nav-item {
+    .bottom-nav button {
+      min-height: 56px;
       background: none;
       border: none;
-      min-height: 54px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.4rem 0.25rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      border-radius: 12px;
+      gap: 0.2rem;
     }
 
-    .nav-item.active {
+    .bottom-nav button.active {
       color: var(--ull-primary);
-      background: var(--ull-light);
+      background: #FAF5FF;
+      border-top: 3px solid var(--ull-primary);
     }
 
-    .nav-icon { font-size: 1.25rem; }
-
-    /* Toast feedback */
+    /* NOTIFICACIÓN FLOTANTE (TOAST) */
     .toast {
       position: fixed;
-      bottom: 84px;
+      bottom: 4.5rem;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateY(20px);
       background: #0F172A;
       color: #FFFFFF;
-      padding: 12px 20px;
+      padding: 0.8rem 1.2rem;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      z-index: 50;
-      display: none;
-      max-width: 90%;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      max-width: 92vw;
       text-align: center;
     }
 
-    /* =========================================================
-       ADAPTACIÓN COMPLETA A ORDENADOR / ESCRITORIO (>= 768px)
-       ========================================================= */
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ADAPTACIÓN ESCRITORIO (>= 768px) */
     @media (min-width: 768px) {
-      .app-header {
-        padding: 18px 28px;
-      }
-
-      .brand h1 {
-        font-size: 1.3rem;
-      }
-
-      /* Mostrar menú horizontal en cabecera y ocultar barra inferior móvil */
-      .desktop-nav {
-        display: flex;
+      body {
+        padding-bottom: 2rem;
       }
 
       .bottom-nav {
         display: none;
       }
 
-      .main-content {
-        padding: 32px 28px 64px;
+      .desktop-nav {
+        display: flex;
       }
 
-      .summary-grid {
+      .stats-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
       }
 
-      .stat-card {
-        padding: 20px 24px;
-      }
-
-      .stat-value {
-        font-size: 1.85rem;
-      }
-
-      /* Cuadrícula multi-columna para tarjetas de suscripción */
       .subs-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-
-      .catalog-chips {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-      }
-
-      .form-group.full-width {
-        grid-column: 1 / -1;
-      }
-
-      .status-actions-row {
-        flex-direction: row;
       }
 
       .toast {
-        bottom: 28px;
+        bottom: 1.5rem;
       }
     }
 
-    @media (min-width: 1060px) {
+    @media (min-width: 1024px) {
       .subs-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -718,525 +565,478 @@
 </head>
 <body>
 
-<div class="app-shell">
-  <!-- CABECERA RESPONSIVE -->
-  <header class="app-header">
+  <header>
     <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon" aria-hidden="true">🛡️</div>
-          <div>
-            <h1>Copiloto Visual de Suscripciones</h1>
-            <span>Privacidad local · Proyecto UX ULL (MVP)</span>
-          </div>
-        </div>
-
-        <!-- NAVEGACIÓN DE ESCRITORIO -->
-        <nav class="desktop-nav" aria-label="Navegación principal escritorio">
-          <button class="desktop-nav-item active" id="dnav-home" onclick="switchScreen('home')">
-            <span>📊</span> <span>Mis Gastos</span>
-          </button>
-          <button class="desktop-nav-item" id="dnav-add" onclick="switchScreen('add')">
-            <span>➕</span> <span>Añadir Suscripción</span>
-          </button>
-          <button class="desktop-nav-item" id="dnav-about" onclick="switchScreen('about')">
-            <span>🛡️</span> <span>MVP y Ética ADC</span>
-          </button>
-        </nav>
-
-        <button class="btn-a11y" id="toggleA11y" onclick="toggleEasyReading()" aria-pressed="false">
-          <span>Aa+</span> <span id="a11yLabel">Lectura Fácil</span>
-        </button>
+      <div class="brand">
+        <span class="brand-tag">Proyecto ULL · Prototipo MVP</span>
+        <h1>Copiloto de Suscripciones</h1>
       </div>
 
-      <div class="privacy-pill" role="status">
-        <span>🔒</span>
-        <span><strong>Privacidad 100% Local:</strong> Tus datos nunca salen de este dispositivo ni solicitamos claves o cuentas bancarias.</span>
+      <div class="header-actions">
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <button type="button" class="nav-btn active" data-target="screen-home" onclick="switchScreen('screen-home')">Mis Gastos</button>
+          <button type="button" class="nav-btn" data-target="screen-add" onclick="switchScreen('screen-add')">+ Añadir</button>
+          <button type="button" class="nav-btn" data-target="screen-ethics" onclick="switchScreen('screen-ethics')">MVP y Ética ADC</button>
+        </nav>
+
+        <button type="button" id="btn-easy-read" class="btn-a11y" aria-pressed="false" onclick="toggleEasyRead()">
+          <span aria-hidden="true">Aa+</span> <span id="easy-read-label">Lectura Fácil</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="main-content">
+  <main>
+    <div class="privacy-pill" role="note">
+      <span aria-hidden="true">🔒</span>
+      <span><strong>Privacidad 100% Local:</strong> Tus datos nunca salen de este navegador. No pedimos cuentas bancarias ni tarjetas.</span>
+    </div>
 
-    <!-- PANTALLA 1: PANEL PRINCIPAL (HOME) -->
-    <section id="screen-home" class="screen active">
-      <div class="summary-grid">
-        <div class="stat-card highlight">
+    <!-- PANTALLA 1: MIS GASTOS -->
+    <section id="screen-home" class="screen active" aria-labelledby="title-home">
+      <div class="stats-grid">
+        <div class="stat-card">
           <div class="stat-label">Gasto mensual activo</div>
-          <div class="stat-value" id="totalMonthly">0,00 €</div>
-        </div>
-        <div class="stat-card savings">
-          <div class="stat-label">Ahorro mensual tras bajas</div>
-          <div class="stat-value" id="totalSaved">0,00 €</div>
+          <div class="stat-value" id="stat-active">0,00 €</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Suscripciones vigiladas</div>
-          <div class="stat-value" id="totalCount" style="color:var(--text-main);">0</div>
+          <div class="stat-label">Ahorro mensual tras bajas</div>
+          <div class="stat-value green" id="stat-saved">0,00 €</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Servicios vigilados</div>
+          <div class="stat-value" id="stat-count">0</div>
         </div>
       </div>
 
-      <div class="section-title">
-        <span>Tus suscripciones (ordenadas por próximo cobro)</span>
-        <button onclick="resetDemo()" style="background:none;border:none;color:var(--ull-primary);font-size:0.84rem;font-weight:700;cursor:pointer;text-decoration:underline;">
-          Reiniciar datos demo
-        </button>
-      </div>
-
-      <div id="subscriptionsList" class="subs-grid"></div>
+      <h2 id="title-home" class="section-title">Tus suscripciones y próximos cobros</h2>
+      <div id="subs-container" class="subs-grid"></div>
     </section>
 
-    <!-- PANTALLA 2: AÑADIR SUSCRIPCIÓN (CATÁLOGO LOCAL) -->
-    <section id="screen-add" class="screen">
-      <div class="focused-container">
-        <div class="section-title">
-          <span>Añadir suscripción sin vincular datos bancarios</span>
+    <!-- PANTALLA 2: AÑADIR SUSCRIPCIÓN -->
+    <section id="screen-add" class="screen" aria-labelledby="title-add">
+      <div class="card-box">
+        <h2 id="title-add" class="section-title">Añadir suscripción sin datos bancarios</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Toca un servicio frecuente para rellenarlo rápido o escribe los datos manualmente:
+        </p>
+
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" onclick="quickFill('Netflix', 12.99, 'web', 'active')">+ Netflix (12,99 €)</button>
+          <button type="button" class="chip-btn" onclick="quickFill('Gimnasio Local', 34.90, 'email', 'active')">+ Gimnasio (34,90 €)</button>
+          <button type="button" class="chip-btn" onclick="quickFill('Spotify Duo', 14.99, 'web', 'trial')">+ Spotify Prueba (0 €)</button>
+          <button type="button" class="chip-btn" onclick="quickFill('Seguro Hogar', 19.50, 'email', 'active')">+ Seguro (19,50 €)</button>
         </div>
 
-        <div class="box-adc">
-          <strong>🛡️ Compromiso Ético (ADC):</strong> No conectamos con tu banco. Elige un servicio frecuente o introdúcelo manualmente; la información se almacena únicamente en tu dispositivo.
-        </div>
+        <div id="form-error" class="alert-error" role="alert"></div>
 
-        <div id="formError" class="error-banner" role="alert"></div>
-
-        <div class="form-card">
-          <div class="form-label">1. Selección rápida desde catálogo (opcional):</div>
-          <div class="catalog-chips">
-            <button type="button" class="chip-btn" onclick="selectCatalog('StreamPlus TV', '12.99', '🎬', 'web', this)">🎬 StreamPlus (12,99€)</button>
-            <button type="button" class="chip-btn" onclick="selectCatalog('Gimnasio FitLife', '34.90', '🏋️', 'email', this)">🏋️ Gimnasio (34,90€)</button>
-            <button type="button" class="chip-btn" onclick="selectCatalog('Música Cloud', '10.99', '🎵', 'web', this)">🎵 Música Cloud (10,99€)</button>
-            <button type="button" class="chip-btn" onclick="selectCatalog('Seguro Hogar Básico', '18.50', '🏠', 'email', this)">🏠 Seguro Hogar (18,50€)</button>
+        <form id="add-form" onsubmit="handleAddSub(event)" novalidate>
+          <div class="form-group">
+            <label for="sub-name">Nombre del servicio *</label>
+            <input type="text" id="sub-name" placeholder="Ej. Prime Video, Gimnasio..." required />
           </div>
 
-          <form onsubmit="saveSubscription(event)" novalidate>
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label" for="subName">2. Nombre del servicio *</label>
-                <input class="form-control" type="text" id="subName" placeholder="Ej. Plataforma de series o Gimnasio" required />
-              </div>
+          <div class="form-group">
+            <label for="sub-price">Importe mensual (€) *</label>
+            <input type="number" id="sub-price" step="0.01" min="0" placeholder="Ej. 9.99" required />
+          </div>
 
-              <div class="form-group">
-                <label class="form-label" for="subPrice">3. Importe (€) *</label>
-                <input class="form-control" type="number" step="0.01" id="subPrice" placeholder="Ej. 12.99" required />
-              </div>
+          <div class="form-group">
+            <label for="sub-date">Próxima fecha de cobro o fin de prueba</label>
+            <input type="text" id="sub-date" value="En 5 días" />
+          </div>
 
-              <div class="form-group">
-                <label class="form-label" for="subBilling">4. Tipo de cobro</label>
-                <select class="form-control" id="subBilling">
-                  <option value="Pago Mensual">Pago Mensual</option>
-                  <option value="Prueba gratuita (aviso 48h)">Prueba gratuita (aviso 48h antes)</option>
-                  <option value="Pago Anual">Pago Anual</option>
-                </select>
-              </div>
+          <div class="form-group">
+            <label for="sub-status">Estado actual</label>
+            <select id="sub-status">
+              <option value="active">Activa (Cobro recurrente)</option>
+              <option value="trial">Prueba gratuita (Aviso preventivo 48h)</option>
+            </select>
+          </div>
 
-              <div class="form-group">
-                <label class="form-label" for="subDate">5. Próximo cobro o fin de prueba</label>
-                <select class="form-control" id="subDate">
-                  <option value="Mañana (¡Alerta 48h!)">Mañana (¡Alerta preventiva activa!)</option>
-                  <option value="Día 5 de cada mes">Día 5 de cada mes</option>
-                  <option value="Principios de mes (fecha aprox.)">Principios de mes (fecha aproximada)</option>
-                  <option value="Día 20 de cada mes">Día 20 de cada mes</option>
-                </select>
-              </div>
+          <div class="form-group">
+            <label for="sub-channel">Canal principal de cancelación</label>
+            <select id="sub-channel">
+              <option value="web">Por página web (Guía paso a paso)</option>
+              <option value="email">Por correo electrónico (Plantilla legal)</option>
+            </select>
+          </div>
 
-              <div class="form-group full-width">
-                <label class="form-label" for="subMethod">6. ¿Cómo se tramita su baja?</label>
-                <select class="form-control" id="subMethod">
-                  <option value="web">Por página web (Guía visual paso a paso)</option>
-                  <option value="email">Por correo electrónico (Plantilla legal copiable)</option>
-                </select>
-              </div>
-
-              <div class="form-group full-width" style="margin-top: 6px;">
-                <button type="submit" class="btn btn-primary">💾 Guardar y activar recordatorio</button>
-              </div>
-            </div>
-          </form>
-        </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Guardar en mi dispositivo</button>
+            <button type="button" class="btn btn-secondary" onclick="switchScreen('screen-home')">Cancelar</button>
+          </div>
+        </form>
       </div>
     </section>
 
-    <!-- PANTALLA 3: GUÍA DE BAJA (DETALLE + FUTURX) -->
-    <section id="screen-guide" class="screen">
-      <div class="focused-container">
-        <button class="btn btn-outline" onclick="switchScreen('home')" style="margin-bottom: 16px; width: auto; min-height: 42px; padding: 6px 16px;">
-          ← Volver a Mis Gastos
-        </button>
-
-        <div id="guideHeader" style="margin-bottom: 14px;"></div>
-
-        <div class="box-adc">
-          <strong>ℹ️ Transparencia (Criterio Ético ADC):</strong> Esta aplicación no cancela el servicio por ti porque no almacenamos tus contraseñas. Te guiamos paso a paso para que lo hagas con total seguridad.
-        </div>
-
-        <div id="guideBody"></div>
-
-        <!-- BLOQUE DE ACTUALIZACIÓN DE ESTADO -->
-        <div class="step-card" style="background: var(--ull-light); border-color: var(--ull-primary);">
-          <div class="step-header">
-            <span>✅ Paso final: Actualiza el estado aquí</span>
-          </div>
-          <p style="font-size: 0.88rem; margin-bottom: 14px;">
-            Una vez hayas completado la baja en su web o enviado el correo, márcalo aquí para detener alertas y calcular tu ahorro:
-          </p>
-          <div class="status-actions-row">
-            <button class="btn btn-success" onclick="updateCurrentStatus('canceled')">
-              🎉 Ya completé la baja (Sumar ahorro)
-            </button>
-            <button class="btn btn-secondary" onclick="updateCurrentStatus('pending')">
-              ⏳ Marcar como "En trámite de baja"
-            </button>
-          </div>
-        </div>
-      </div>
+    <!-- PANTALLA 3: GUÍA DE BAJA -->
+    <section id="screen-guide" class="screen" aria-labelledby="title-guide">
+      <div class="card-box" id="guide-content"></div>
     </section>
 
-    <!-- PANTALLA 4: TRANSPARENCIA TÉCNICA (REAL VS FUTURX) -->
-    <section id="screen-about" class="screen">
-      <div class="focused-container">
-        <div class="section-title">
-          <span>Alcance del MVP, Tecnología Real vs. FuturX y Ética ADC</span>
+    <!-- PANTALLA 4: MVP Y ÉTICA ADC -->
+    <section id="screen-ethics" class="screen" aria-labelledby="title-ethics">
+      <div class="card-box">
+        <h2 id="title-ethics" class="section-title">Alcance Técnico y Ética Digital (ADC Toolkit)</h2>
+        <p style="font-size: 0.92rem; margin-bottom: 1rem;">
+          Este prototipo valida el recorrido crítico garantizando privacidad, accesibilidad intergeneracional y transparencia:
+        </p>
+
+        <div class="step-card">
+          <h4>1. Arquitectura Local-First (Sin bancos)</h4>
+          <p style="font-size: 0.9rem;">Los importes se calculan localmente en tu navegador (<code>localStorage</code>). Nunca solicitamos contraseñas bancarias ni extractos.</p>
         </div>
 
         <div class="step-card">
-          <div class="step-header"><span>🟢 Tecnología Real Implementable (MVP actual)</span></div>
-          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;">
-            <li><strong>Almacenamiento Local-First:</strong> Persistencia privada en el navegador/dispositivo sin servidores externos ni APIs bancarias.</li>
-            <li><strong>Cálculo financiero y estados:</strong> Control en tiempo real de gasto mensual, pruebas gratuitas y ahorro acumulado.</li>
-            <li><strong>Plantillas legales copiables:</strong> Generación automática con fecha actual e integración con portapapeles y cliente de correo.</li>
-            <li><strong>Accesibilidad WCAG AAA:</strong> Contraste superior a 7:1, botones ≥ 48px y modo Lectura Fácil intergeneracional.</li>
-          </ul>
-        </div>
-
-        <div class="box-futurx">
-          <span class="futurx-tag">Simulado en MVP · Visión FuturX</span>
-          <div style="font-weight: 800; font-size: 1rem; margin-bottom: 6px;">🤖 Detección Visual de Dark Patterns con IA</div>
-          <p>En la versión FuturX a medio plazo, un asistente visual analizaría en tiempo real cambios en los botones de cancelación de terceros para mantener las capturas siempre actualizadas sin intervención manual.</p>
+          <span class="futurx-tag">Simulación FuturX</span>
+          <h4>2. Escudo anti Dark Patterns</h4>
+          <p style="font-size: 0.9rem;">En el MVP las alertas de botones engañosos están verificadas manualmente. En la visión <strong>FuturX</strong>, un motor de IA detectará cambios en las webs en tiempo real.</p>
         </div>
 
         <div class="step-card">
-          <div class="step-header"><span>⚖️ Auditoría Ética (ADC Toolkit)</span></div>
-          <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-            • Cero vinculación bancaria (evita brechas de seguridad y rechazo por desconfianza).<br/>
-            • Cero <em>dark patterns</em> propios.<br/>
-            • Inclusión digital para personas mayores o con baja alfabetización tecnológica.
-          </p>
+          <h4>3. Accesibilidad WCAG AAA e Intergeneracional</h4>
+          <p style="font-size: 0.9rem;">Botones de altura mínima 48px, lenguaje claro sin tecnicismos y modo <strong>Aa+ Lectura Fácil</strong> que escala toda la tipografía un 25% sin romper el diseño.</p>
+        </div>
+
+        <div class="btn-row" style="margin-top: 1.25rem;">
+          <button type="button" class="btn btn-secondary" onclick="resetDemoData()">Restaurar datos de ejemplo</button>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- NAVEGACIÓN INFERIOR (SOLO MÓVIL) -->
-  <nav class="bottom-nav" aria-label="Navegación principal móvil">
-    <button class="nav-item active" id="nav-home" onclick="switchScreen('home')">
-      <span class="nav-icon">📊</span>
+  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
+  <nav class="bottom-nav" aria-label="Menú inferior móvil">
+    <button type="button" class="nav-btn active" data-target="screen-home" onclick="switchScreen('screen-home')">
+      <span aria-hidden="true">📊</span>
       <span>Mis Gastos</span>
     </button>
-    <button class="nav-item" id="nav-add" onclick="switchScreen('add')">
-      <span class="nav-icon">➕</span>
+    <button type="button" class="nav-btn" data-target="screen-add" onclick="switchScreen('screen-add')">
+      <span aria-hidden="true">➕</span>
       <span>Añadir</span>
     </button>
-    <button class="nav-item" id="nav-about" onclick="switchScreen('about')">
-      <span class="nav-icon">🛡️</span>
-      <span>MVP y Ética</span>
+    <button type="button" class="nav-btn" data-target="screen-ethics" onclick="switchScreen('screen-ethics')">
+      <span aria-hidden="true">🛡️</span>
+      <span>Ética ADC</span>
     </button>
   </nav>
-</div>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>
-  const DEFAULT_SUBS = [
-    {
-      id: 1,
-      name: "StreamPlus Ultra",
-      icon: "🎬",
-      price: 12.99,
-      billing: "Prueba gratuita (aviso 48h)",
-      nextDate: "Mañana (¡Fin de prueba gratis!)",
-      status: "trial",
-      method: "web",
-      url: "https://ejemplo-plataforma-streaming.com/cuenta/suscripcion"
-    },
-    {
-      id: 2,
-      name: "Gimnasio FitLife",
-      icon: "🏋️",
-      price: 34.90,
-      billing: "Pago Mensual",
-      nextDate: "Día 5 de cada mes",
-      status: "active",
-      method: "email",
-      email: "bajas@gimnasiofitlife.es"
-    },
-    {
-      id: 3,
-      name: "Música Cloud",
-      icon: "🎵",
-      price: 10.99,
-      billing: "Pago Mensual",
-      nextDate: "Día 18 de cada mes",
-      status: "active",
-      method: "web",
-      url: "https://ejemplo-musica.com/perfil/plan"
-    }
-  ];
-
-  let subscriptions = JSON.parse(localStorage.getItem('ull_mvp_subs')) || [...DEFAULT_SUBS];
-  let currentSubId = null;
-
-  function saveToStorage() {
-    localStorage.setItem('ull_mvp_subs', JSON.stringify(subscriptions));
-  }
-
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.style.display = 'block';
-    setTimeout(() => { toast.style.display = 'none'; }, 3200);
-  }
-
-  function toggleEasyReading() {
-    document.body.classList.toggle('easy-reading');
-    const isEasy = document.body.classList.contains('easy-reading');
-    const btn = document.getElementById('toggleA11y');
-    btn.setAttribute('aria-pressed', isEasy);
-    document.getElementById('a11yLabel').textContent = isEasy ? 'Texto Grande ON' : 'Lectura Fácil';
-    showToast(isEasy ? 'Modo Lectura Fácil activado (Letra 19px)' : 'Tamaño de texto estándar');
-  }
-
-  function switchScreen(screenName) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(`screen-${screenName}`).classList.add('active');
-
-    // Actualizar navegación móvil y escritorio simultáneamente
-    document.querySelectorAll('.nav-item, .desktop-nav-item').forEach(n => n.classList.remove('active'));
-    if (document.getElementById(`nav-${screenName}`)) {
-      document.getElementById(`nav-${screenName}`).classList.add('active');
-    }
-    if (document.getElementById(`dnav-${screenName}`)) {
-      document.getElementById(`dnav-${screenName}`).classList.add('active');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function renderHome() {
-    const list = document.getElementById('subscriptionsList');
-    list.innerHTML = '';
-
-    let monthlyTotal = 0;
-    let savedTotal = 0;
-    let activeCount = 0;
-
-    subscriptions.forEach(sub => {
-      if (sub.status === 'canceled') {
-        savedTotal += sub.price;
-      } else {
-        monthlyTotal += sub.price;
-        activeCount++;
+  <script>
+    const DEFAULT_SUBS = [
+      {
+        id: 1,
+        name: 'StreamPlus HD',
+        price: 12.99,
+        nextDate: 'Caduca en 48h (Prueba)',
+        status: 'trial',
+        channel: 'web',
+        snoozed: false
+      },
+      {
+        id: 2,
+        name: 'Gimnasio FitLife',
+        price: 34.90,
+        nextDate: 'Cobro el día 1 de mes',
+        status: 'active',
+        channel: 'email',
+        snoozed: false
+      },
+      {
+        id: 3,
+        name: 'Música Cloud',
+        price: 10.99,
+        nextDate: 'Cobro el día 15 de mes',
+        status: 'active',
+        channel: 'web',
+        snoozed: false
       }
+    ];
 
-      let badgeHtml = '';
-      if (sub.status === 'trial') badgeHtml = '<span class="badge badge-trial">⚠️ Prueba gratis · Aviso 48h</span>';
-      if (sub.status === 'active') badgeHtml = '<span class="badge badge-active">● Activa</span>';
-      if (sub.status === 'pending') badgeHtml = '<span class="badge badge-pending">⏳ En trámite de baja</span>';
-      if (sub.status === 'canceled') badgeHtml = '<span class="badge badge-canceled">✓ Cancelada</span>';
+    let subs = JSON.parse(localStorage.getItem('ull_subs_v2')) || DEFAULT_SUBS;
 
-      const card = document.createElement('article');
-      card.className = 'sub-card';
-      card.innerHTML = `
-        <div class="sub-top">
-          <div class="sub-info">
-            <div class="sub-logo" aria-hidden="true">${sub.icon}</div>
-            <div>
-              <div class="sub-name">${sub.name}</div>
-              <div class="sub-meta">${sub.nextDate}</div>
-              <div style="margin-top:6px;">${badgeHtml}</div>
+    function saveSubs() {
+      localStorage.setItem('ull_subs_v2', JSON.stringify(subs));
+    }
+
+    /* MODO LECTURA FÁCIL REAL (ESCALA TODO EL HTML) */
+    function toggleEasyRead() {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('btn-easy-read');
+      const label = document.getElementById('easy-read-label');
+      const isActive = htmlEl.classList.toggle('easy-read');
+
+      btn.setAttribute('aria-pressed', String(isActive));
+      label.textContent = isActive ? 'Texto Grande ON' : 'Lectura Fácil';
+      localStorage.setItem('ull_easy_read', isActive ? '1' : '0');
+
+      showToast(isActive
+        ? '🔍 Modo Lectura Fácil activado (+25% tamaño)'
+        : 'Tamaño de texto estándar restaurado'
+      );
+    }
+
+    // Restaurar preferencia de Lectura Fácil al cargar
+    if (localStorage.getItem('ull_easy_read') === '1') {
+      document.documentElement.classList.add('easy-read');
+      document.getElementById('btn-easy-read').setAttribute('aria-pressed', 'true');
+      document.getElementById('easy-read-label').textContent = 'Texto Grande ON';
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === screenId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatEuro(num) {
+      return num.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function renderHome() {
+      const container = document.getElementById('subs-container');
+      container.innerHTML = '';
+
+      let activeTotal = 0;
+      let savedTotal = 0;
+
+      subs.forEach(sub => {
+        if (sub.status === 'canceled') {
+          savedTotal += sub.price;
+        } else {
+          activeTotal += sub.price;
+        }
+
+        let badgeHtml = '';
+        if (sub.status === 'trial') {
+          badgeHtml = `<span class="badge badge-trial">⚠️ Prueba gratis · Aviso 48h</span>`;
+        } else if (sub.status === 'active') {
+          badgeHtml = `<span class="badge badge-active">● Suscripción activa</span>`;
+        } else if (sub.status === 'pending') {
+          badgeHtml = `<span class="badge badge-pending">⏳ En trámite de baja</span>`;
+        } else {
+          badgeHtml = `<span class="badge badge-canceled">✓ Cancelada (Ahorro)</span>`;
+        }
+
+        const card = document.createElement('article');
+        card.className = `sub-card ${sub.status === 'trial' ? 'trial-highlight' : ''}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="sub-top">
+              <div class="sub-info">
+                <h3>${sub.name}</h3>
+                <div class="sub-meta">${sub.nextDate}</div>
+              </div>
+              <div class="sub-price">${formatEuro(sub.price)}/mes</div>
             </div>
+            <div style="margin-top: 0.65rem;">${badgeHtml}</div>
           </div>
-          <div class="sub-price">
-            <strong>${sub.price.toFixed(2).replace('.', ',')} €</strong>
-            <span>${sub.billing}</span>
-          </div>
-        </div>
-        ${sub.status !== 'canceled' ? `
-          <div class="sub-actions">
-            <button class="btn btn-secondary" onclick="openGuide(${sub.id})">
-              🧭 Cómo darse de baja
-            </button>
+
+          <div class="btn-row">
+            ${sub.status !== 'canceled' ? `
+              <button type="button" class="btn btn-primary" onclick="openGuide(${sub.id})">
+                Ver guía de baja
+              </button>
+            ` : ''}
             ${sub.status === 'trial' ? `
-              <button class="btn btn-outline" style="width:auto;" onclick="snoozeAlert(${sub.id})" title="Posponer aviso">
-                ⏰ +24h
+              <button type="button" class="btn btn-secondary" onclick="snoozeSub(${sub.id})">
+                ${sub.snoozed ? '✓ Pospuesto 24h' : '⏰ Aplazar +24h'}
               </button>
             ` : ''}
           </div>
-        ` : ''}
-      `;
-      list.appendChild(card);
-    });
+        `;
+        container.appendChild(card);
+      });
 
-    document.getElementById('totalMonthly').textContent = monthlyTotal.toFixed(2).replace('.', ',') + ' €';
-    document.getElementById('totalSaved').textContent = savedTotal.toFixed(2).replace('.', ',') + ' €';
-    document.getElementById('totalCount').textContent = activeCount;
-  }
-
-  function snoozeAlert(id) {
-    showToast('⏰ Aviso pospuesto 24 horas. Te recordaremos mañana.');
-  }
-
-  function selectCatalog(name, price, icon, method, btnEl) {
-    document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
-    btnEl.classList.add('selected');
-    document.getElementById('subName').value = name;
-    document.getElementById('subPrice').value = price;
-    document.getElementById('subMethod').value = method;
-    document.getElementById('formError').style.display = 'none';
-  }
-
-  function saveSubscription(e) {
-    e.preventDefault();
-    const name = document.getElementById('subName').value.trim();
-    const price = parseFloat(document.getElementById('subPrice').value);
-    const billing = document.getElementById('subBilling').value;
-    const nextDate = document.getElementById('subDate').value;
-    const method = document.getElementById('subMethod').value;
-    const errorBox = document.getElementById('formError');
-
-    if (!name || isNaN(price) || price <= 0) {
-      errorBox.textContent = '⚠️ Por favor, escribe el nombre del servicio y un importe mayor que 0 € para poder guardarlo.';
-      errorBox.style.display = 'block';
-      return;
+      document.getElementById('stat-active').textContent = formatEuro(activeTotal);
+      document.getElementById('stat-saved').textContent = formatEuro(savedTotal);
+      document.getElementById('stat-count').textContent = subs.filter(s => s.status !== 'canceled').length;
     }
 
-    errorBox.style.display = 'none';
-    const isTrial = billing.includes('Prueba');
+    function snoozeSub(id) {
+      const sub = subs.find(s => s.id === id);
+      if (sub) {
+        sub.snoozed = true;
+        sub.nextDate = 'Aviso pospuesto +24h';
+        saveSubs();
+        renderHome();
+        showToast('⏰ Aviso pospuesto 24 horas para ' + sub.name);
+      }
+    }
 
-    subscriptions.unshift({
-      id: Date.now(),
-      name,
-      icon: method === 'email' ? '📄' : '📱',
-      price,
-      billing,
-      nextDate,
-      status: isTrial ? 'trial' : 'active',
-      method,
-      email: 'atencion@servicio.es'
-    });
+    function quickFill(name, price, channel, status) {
+      document.getElementById('sub-name').value = name;
+      document.getElementById('sub-price').value = price;
+      document.getElementById('sub-channel').value = channel;
+      document.getElementById('sub-status').value = status;
+      document.getElementById('sub-date').value = status === 'trial' ? 'Caduca en 48h (Prueba)' : 'Próximo mes';
+      document.getElementById('form-error').style.display = 'none';
+      showToast('Datos cargados. Pulsa "Guardar en mi dispositivo".');
+    }
 
-    saveToStorage();
-    renderHome();
-    document.getElementById('subName').value = '';
-    document.getElementById('subPrice').value = '';
-    document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
-    switchScreen('home');
-    showToast('✅ Suscripción guardada en tu dispositivo');
-  }
+    function handleAddSub(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('sub-name');
+      const priceInput = document.getElementById('sub-price');
+      const errorBox = document.getElementById('form-error');
 
-  function openGuide(id) {
-    const sub = subscriptions.find(s => s.id === id);
-    if (!sub) return;
-    currentSubId = id;
+      const name = nameInput.value.trim();
+      const price = parseFloat(priceInput.value);
 
-    document.getElementById('guideHeader').innerHTML = `
-      <div class="sub-card" style="background:#FFFFFF;">
-        <div class="sub-info">
-          <div class="sub-logo">${sub.icon}</div>
-          <div>
-            <div class="sub-name">Guía de baja: ${sub.name}</div>
-            <div class="sub-meta">Ahorro estimado: <strong>${sub.price.toFixed(2).replace('.', ',')} €/mes</strong></div>
-          </div>
-        </div>
-      </div>
-    `;
+      if (!name) {
+        errorBox.textContent = '⚠️ Por favor, escribe el nombre del servicio antes de guardar.';
+        errorBox.style.display = 'block';
+        nameInput.focus();
+        return;
+      }
 
-    const guideBody = document.getElementById('guideBody');
+      if (isNaN(price) || price < 0) {
+        errorBox.textContent = '⚠️ Introduce un importe mensual válido (ejemplo: 9.99).';
+        errorBox.style.display = 'block';
+        priceInput.focus();
+        return;
+      }
 
-    if (sub.method === 'web') {
-      guideBody.innerHTML = `
-        <div class="box-futurx">
-          <span class="futurx-tag">Simulado en MVP · Asistente Visual FuturX</span>
-          <div><strong>Ruta verificada:</strong> Hemos detectado 2 botones distractores (<em>dark patterns</em>) en el menú de este servicio. Sigue las alertas en rojo.</div>
-        </div>
+      errorBox.style.display = 'none';
 
-        <div class="step-card">
-          <div class="step-header"><span class="step-num">1</span><span>Ten a mano tu correo y contraseña</span></div>
-          <p style="font-size:0.88rem;color:var(--text-muted);">Al abrir su página oficial te pedirán iniciar sesión para confirmar que eres el titular.</p>
-        </div>
+      subs.unshift({
+        id: Date.now(),
+        name,
+        price,
+        nextDate: document.getElementById('sub-date').value || 'Próximo mes',
+        status: document.getElementById('sub-status').value,
+        channel: document.getElementById('sub-channel').value,
+        snoozed: false
+      });
 
-        <div class="step-card">
-          <div class="step-header"><span class="step-num">2</span><span>Entra en Perfil → Suscripción → Gestionar</span></div>
-          <p style="font-size:0.88rem;color:var(--text-muted);">Desplázate hasta el final de la página en letra pequeña.</p>
-          <div class="dark-pattern-alert">
-            <strong>🚫 Evita el botón morado gigante "Pausar 1 mes o cambiar plan":</strong> Eso mantiene el cobro activo. Pulsa el enlace gris inferior que dice <em>"Cancelar suscripción definitivamente"</em>.
-          </div>
-        </div>
+      saveSubs();
+      renderHome();
+      e.target.reset();
+      switchScreen('screen-home');
+      showToast('✅ Suscripción "' + name + '" guardada localmente.');
+    }
 
-        <div class="step-card">
-          <div class="step-header"><span class="step-num">3</span><span>Abre la página oficial y confirma</span></div>
-          <button class="btn btn-primary" style="margin-top:8px;" onclick="showToast('🌐 Abriendo enlace directo a la web oficial...')">
-            🔗 Ir a la página oficial de ${sub.name}
-          </button>
-        </div>
-      `;
-    } else {
+    function openGuide(id) {
+      const sub = subs.find(s => s.id === id);
+      if (!sub) return;
+
+      const guideBox = document.getElementById('guide-content');
       const today = new Date().toLocaleDateString('es-ES');
-      const templateText = `Fecha: ${today}\nAsunto: Solicitud de baja definitiva del servicio - ${sub.name}\n\nEstimados señores:\n\nPor medio del presente correo solicito la baja definitiva de mi suscripción a ${sub.name} con efecto antes de la próxima renovación.\n\nRuego me confirmen por esta misma vía la recepción y tramitación de esta baja.\n\nAtentamente,\n[Tu Nombre y Apellidos]`;
 
-      guideBody.innerHTML = `
-        <div class="step-card">
-          <div class="step-header"><span class="step-num">1</span><span>Plantilla legal en lectura fácil</span></div>
-          <p style="font-size:0.88rem;color:var(--text-muted);">No necesitas redactar nada. Pulsa el botón para copiar este texto con la fecha de hoy (${today}):</p>
-          <div class="legal-template" id="legalText">${templateText}</div>
-          <button class="btn btn-primary" onclick="copyLegalText()">
-            📋 Copiar texto al portapapeles
-          </button>
-        </div>
-
-        <div class="step-card">
-          <div class="step-header"><span class="step-num">2</span><span>Envíalo por correo electrónico</span></div>
-          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">
-            Recuerda avisar con al menos <strong>15 días de antelación</strong> antes del siguiente recibo y guardar el correo enviado como justificante.
+      if (sub.channel === 'web') {
+        guideBox.innerHTML = `
+          <button type="button" class="btn btn-secondary" style="margin-bottom: 1rem;" onclick="switchScreen('screen-home')">← Volver a Mis Gastos</button>
+          <h2 id="title-guide" class="section-title">Guía de baja web: ${sub.name}</h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Sigue estos 3 pasos verificados. La baja final siempre se confirma en la web oficial del proveedor:
           </p>
-          <a href="mailto:bajas@servicio.es?subject=Solicitud%20de%20baja%20${encodeURIComponent(sub.name)}" class="btn btn-secondary" style="text-decoration:none;">
-            ✉️ Abrir mi aplicación de correo
-          </a>
-        </div>
-      `;
+
+          <div class="step-card">
+            <h4>Paso 1 · Accede a tu perfil</h4>
+            <p style="font-size: 0.9rem;">Inicia sesión en la web oficial de <strong>${sub.name}</strong> y entra en el apartado <em>"Cuenta y facturación"</em>.</p>
+          </div>
+
+          <div class="step-card">
+            <h4>Paso 2 · Localiza "Gestionar suscripción"</h4>
+            <p style="font-size: 0.9rem;">Desplázate hasta el final de la página y pulsa en <em>"Cancelar suscripción"</em>.</p>
+          </div>
+
+          <div class="dark-pattern-alert" role="alert">
+            <span class="futurx-tag">Alerta Dark Pattern · Simulación FuturX</span><br/>
+            <strong>¡Cuidado con el botón morado "Mantener ventajas"!</strong> Ignora las ofertas de pausa temporal y pulsa el enlace gris inferior que dice <em>"Confirmar cancelación definitiva"</em>.
+          </div>
+
+          <div class="step-card">
+            <h4>Paso 3 · Guarda tu justificante</h4>
+            <p style="font-size: 0.9rem;">Haz captura de pantalla del mensaje final de confirmación y actualiza tu estado aquí abajo.</p>
+          </div>
+
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <button type="button" class="btn btn-success" onclick="updateStatus(${sub.id}, 'canceled')">✓ Ya completé la baja (Sumar ahorro)</button>
+            <button type="button" class="btn btn-secondary" onclick="updateStatus(${sub.id}, 'pending')">⏳ Marcar en trámite</button>
+          </div>
+        `;
+      } else {
+        const templateText = `Estimado equipo de atención al cliente de ${sub.name},\n\nPor la presente, con fecha ${today}, comunico mi voluntad expresa de dar de baja mi suscripción activa y revocar cualquier autorización de cobro futuro.\n\nSolicito confirmación escrita de la cancelación efectiva.\n\nAtentamente,\n[Tu Nombre y DNI]`;
+
+        guideBox.innerHTML = `
+          <button type="button" class="btn btn-secondary" style="margin-bottom: 1rem;" onclick="switchScreen('screen-home')">← Volver a Mis Gastos</button>
+          <h2 id="title-guide" class="section-title">Baja por correo: ${sub.name}</h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Este servicio exige solicitar la baja por escrito. Copia esta plantilla legal lista para enviar:
+          </p>
+
+          <div class="legal-box" id="legal-template">${templateText}</div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="copyTemplate()">📋 Copiar texto legal</button>
+            <button type="button" class="btn btn-secondary" onclick="updateStatus(${sub.id}, 'pending')">⏳ Marcar como enviada</button>
+            <button type="button" class="btn btn-success" onclick="updateStatus(${sub.id}, 'canceled')">✓ Confirmar baja definitiva</button>
+          </div>
+        `;
+      }
+
+      switchScreen('screen-guide');
     }
 
-    switchScreen('guide');
-  }
+    function copyTemplate() {
+      const text = document.getElementById('legal-template').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('📋 Plantilla legal copiada al portapapeles.');
+      }).catch(() => {
+        showToast('Selecciona el texto y cópialo manualmente.');
+      });
+    }
 
-  function copyLegalText() {
-    const text = document.getElementById('legalText').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      showToast('📋 Plantilla copiada. Ya puedes pegarla en tu correo.');
-    }).catch(() => {
-      showToast('📋 Texto seleccionado listo para copiar.');
-    });
-  }
+    function updateStatus(id, newStatus) {
+      const sub = subs.find(s => s.id === id);
+      if (!sub) return;
 
-  function updateCurrentStatus(newStatus) {
-    const sub = subscriptions.find(s => s.id === currentSubId);
-    if (!sub) return;
-    sub.status = newStatus;
-    saveToStorage();
+      sub.status = newStatus;
+      if (newStatus === 'canceled') {
+        sub.nextDate = 'Cancelada · Sin próximos cobros';
+      } else if (newStatus === 'pending') {
+        sub.nextDate = 'Solicitud enviada · Pendiente confirmación';
+      }
+
+      saveSubs();
+      renderHome();
+      switchScreen('screen-home');
+
+      if (newStatus === 'canceled') {
+        showToast('🎉 ¡Baja registrada! Ahorras ' + formatEuro(sub.price) + '/mes.');
+      } else {
+        showToast('⏳ Suscripción marcada como "En trámite de baja".');
+      }
+    }
+
+    function resetDemoData() {
+      subs = JSON.parse(JSON.stringify(DEFAULT_SUBS));
+      saveSubs();
+      renderHome();
+      switchScreen('screen-home');
+      showToast('🔄 Datos iniciales restaurados para nueva prueba.');
+    }
+
     renderHome();
-    switchScreen('home');
-    showToast(newStatus === 'canceled'
-      ? `🎉 ¡Genial! Has ahorrado ${sub.price.toFixed(2).replace('.', ',')} €/mes`
-      : '⏳ Marcado como "En trámite de baja"');
-  }
-
-  function resetDemo() {
-    subscriptions = JSON.parse(JSON.stringify(DEFAULT_SUBS));
-    saveToStorage();
-    renderHome();
-    showToast('🔄 Datos iniciales de prueba restaurados');
-  }
-
-  renderHome();
-</script>
+  </script>
 </body>
 </html>
